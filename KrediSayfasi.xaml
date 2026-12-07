@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="OgrencıUygulaması.KrediSayfasi"
+             Title="Kredi Hesaplama"
+             BackgroundColor="#121216">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="24" Spacing="18" MaximumWidthRequest="500">
+
+			<!-- Sayfa başlığı -->
+			<Label Text="Kredi Hesaplama"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#F4F4F6"
+                   HorizontalOptions="Center"/>
+
+			<!-- Kredi bilgilerini girdiğimiz ana kart -->
+			<Border StrokeShape="RoundRectangle 20"
+                    Stroke="#2A2A35"
+                    StrokeThickness="1"
+                    BackgroundColor="#1B1B22"
+                    Padding="24">
+				<VerticalStackLayout Spacing="14">
+
+					<!-- Kredi türünü seçtiğimiz açılır liste -->
+					<Label Text="Kredi Türü" FontSize="14" FontAttributes="Bold" TextColor="#A1A1AA"/>
+					<Border StrokeShape="RoundRectangle 12" Stroke="#2E2E3A" BackgroundColor="#121216" Padding="10,2">
+						<Picker x:Name="krediTuru"
+                                Title="Seçiniz"
+                                TextColor="#F4F4F6"
+                                TitleColor="#71717A">
+							<Picker.Items>
+								<x:String>İhtiyaç Kredisi</x:String>
+								<x:String>Konut Kredisi</x:String>
+								<x:String>Taşıt Kredisi</x:String>
+								<x:String>Ticari Kredi</x:String>
+							</Picker.Items>
+						</Picker>
+					</Border>
+
+					<!-- Kredi tutarı giriş kutusu -->
+					<Label Text="Kredi Tutarı (TL)" FontSize="14" FontAttributes="Bold" TextColor="#A1A1AA"/>
+					<Border StrokeShape="RoundRectangle 12" Stroke="#2E2E3A" BackgroundColor="#121216" Padding="10,2">
+						<Entry x:Name="krediTutari"
+                               Placeholder="Örn: 10000"
+                               PlaceholderColor="#71717A"
+                               TextColor="#F4F4F6"
+                               Keyboard="Numeric"/>
+					</Border>
+
+					<!-- Faiz oranı giriş kutusu -->
+					<Label Text="Faiz Oranı (%)" FontSize="14" FontAttributes="Bold" TextColor="#A1A1AA"/>
+					<Border StrokeShape="RoundRectangle 12" Stroke="#2E2E3A" BackgroundColor="#121216" Padding="10,2">
+						<Entry x:Name="faizOrani"
+                               Placeholder="Örn: 1.39"
+                               PlaceholderColor="#71717A"
+                               TextColor="#F4F4F6"
+                               Keyboard="Numeric"/>
+					</Border>
+
+					<!-- Vade süresini ayarladığımız etiket ve kaydırma çubuğu -->
+					<Label x:Name="vadeEtiketi"
+                           Text="Vade: 12 Ay"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           TextColor="#38BDF8"
+                           Margin="0,6,0,0"/>
+
+					<Slider x:Name="vade"
+                            Minimum="1"
+                            Maximum="120"
+                            Value="12"
+                            MinimumTrackColor="#38BDF8"
+                            MaximumTrackColor="#2A2A35"
+                            ThumbColor="#38BDF8"
+                            ValueChanged="Vade_ValueChanged"/>
+
+					<!-- Hesaplamayı başlatan buton -->
+					<Button Text="Hesapla"
+                            BackgroundColor="#38BDF8"
+                            TextColor="#0F172A"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            CornerRadius="12"
+                            HeightRequest="48"
+                            Margin="0,8,0,0"
+                            Clicked="Hesapla_Clicked"/>
+
+				</VerticalStackLayout>
+			</Border>
+
+			<!-- Hesaplanan taksit ve toplam ödeme bilgilerinin gösterildiği alan -->
+			<Border StrokeShape="RoundRectangle 18"
+                    Stroke="#2A2A35"
+                    StrokeThickness="1"
+                    BackgroundColor="#1B1B22"
+                    Padding="20">
+				<Label x:Name="sonuc"
+                       Text="Hesaplama sonucu burada gösterilecektir."
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="#E4E4E7"
+                       LineHeight="1.5"/>
+			</Border>
+
+		</VerticalStackLayout>
+	</ScrollView>
+</ContentPage>

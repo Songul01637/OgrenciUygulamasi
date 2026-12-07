@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="OgrencıUygulaması.MainPage"
+             Title="Ana Sayfa"
+             BackgroundColor="#121216">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="28" Spacing="20" VerticalOptions="Center" MaximumWidthRequest="480">
+
+			<!-- Öğrenci bilgilerinin yer aldığı ana kart -->
+			<Border StrokeShape="RoundRectangle 24"
+                    Stroke="#2A2A35"
+                    StrokeThickness="1"
+                    BackgroundColor="#1B1B22"
+                    Padding="32">
+				<Border.Shadow>
+					<Shadow Brush="Black" Offset="0,10" Radius="25" Opacity="0.35" />
+				</Border.Shadow>
+
+				<VerticalStackLayout Spacing="14" HorizontalOptions="Center">
+
+					<!-- Yuvarlak çerçeve içine profil fotoğrafını koyduk -->
+					<Border StrokeShape="RoundRectangle 75"
+                            Stroke="#38BDF8"
+                            StrokeThickness="2"
+                            HeightRequest="150"
+                            WidthRequest="150"
+                            Padding="3"
+                            BackgroundColor="#121216"
+                            HorizontalOptions="Center">
+						<Border StrokeShape="RoundRectangle 72" StrokeThickness="0">
+							<Image Source="profil.jpeg"
+                                   HeightRequest="144"
+                                   WidthRequest="144"
+                                   Aspect="AspectFill"/>
+						</Border>
+					</Border>
+
+					<!-- Adım ve soyadım -->
+					<Label Text="Songül Tasa"
+                           FontSize="25"
+                           FontAttributes="Bold"
+                           TextColor="#F4F4F6"
+                           HorizontalOptions="Center"
+                           Margin="0,6,0,0"/>
+
+					<!-- Öğrenci numarası rozeti -->
+					<Border StrokeShape="RoundRectangle 20"
+                            BackgroundColor="#252530"
+                            StrokeThickness="0"
+                            Padding="16,6"
+                            HorizontalOptions="Center">
+						<Label Text="24010310076"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#38BDF8" />
+					</Border>
+
+					<!-- Bilgileri ayıran ince çizgi -->
+					<BoxView HeightRequest="1" Color="#2A2A35" WidthRequest="200" Margin="0,8" />
+
+					<!-- Okul ve bölüm bilgileri -->
+					<Label Text="Bartın Üniversitesi"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#D4D4D8"
+                           HorizontalOptions="Center"/>
+
+					<Label Text="Bilgisayar Mühendisliği"
+                           FontSize="15"
+                           TextColor="#9CA3AF"
+                           HorizontalOptions="Center"/>
+
+				</VerticalStackLayout>
+			</Border>
+		</VerticalStackLayout>
+	</ScrollView>
+</ContentPage>

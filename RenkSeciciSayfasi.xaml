@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="OgrencıUygulaması.RenkSeciciSayfasi"
+             Title="Renk Seçici"
+             BackgroundColor="#808080">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center" MaximumWidthRequest="480">
+
+			<!-- Ortadaki koyu kart yapısı -->
+			<Border StrokeShape="RoundRectangle 24"
+                    Stroke="#2A2A35"
+                    StrokeThickness="1"
+                    BackgroundColor="#1B1B22"
+                    Padding="26">
+				<Border.Shadow>
+					<Shadow Brush="Black" Offset="0,10" Radius="25" Opacity="0.45" />
+				</Border.Shadow>
+
+				<VerticalStackLayout Spacing="14">
+
+					<Label Text="Renk Seçici"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#F4F4F6"
+                           HorizontalOptions="Center"/>
+
+					<!-- Kırmızı tonu ayarladığımız kısım -->
+					<Label x:Name="kirmiziEtiket" Text="Kırmızı: 128" FontAttributes="Bold" TextColor="#F87171"/>
+					<Slider x:Name="kirmizi"
+                            Minimum="0"
+                            Maximum="255"
+                            Value="128"
+                            MinimumTrackColor="#F87171"
+                            MaximumTrackColor="#2A2A35"
+                            ThumbColor="#F87171"
+                            ValueChanged="Renk_ValueChanged"/>
+
+					<!-- Yeşil tonu ayarladığımız kısım -->
+					<Label x:Name="yesilEtiket" Text="Yeşil: 128" FontAttributes="Bold" TextColor="#34D399"/>
+					<Slider x:Name="yesil"
+                            Minimum="0"
+                            Maximum="255"
+                            Value="128"
+                            MinimumTrackColor="#34D399"
+                            MaximumTrackColor="#2A2A35"
+                            ThumbColor="#34D399"
+                            ValueChanged="Renk_ValueChanged"/>
+
+					<!-- Mavi tonu ayarladığımız kısım -->
+					<Label x:Name="maviEtiket" Text="Mavi: 128" FontAttributes="Bold" TextColor="#38BDF8"/>
+					<Slider x:Name="mavi"
+                            Minimum="0"
+                            Maximum="255"
+                            Value="128"
+                            MinimumTrackColor="#38BDF8"
+                            MaximumTrackColor="#2A2A35"
+                            ThumbColor="#38BDF8"
+                            ValueChanged="Renk_ValueChanged"/>
+
+					<!-- Oluşan HEX kodunu ve kopyalama butonunu yan yana koyduk -->
+					<Border StrokeShape="RoundRectangle 12"
+                            Stroke="#2E2E3A"
+                            BackgroundColor="#121216"
+                            Padding="16,8"
+                            Margin="0,6">
+						<Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+							<Label Grid.Column="0"
+                                   x:Name="hexEtiketi"
+                                   Text="#808080"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="#F4F4F6"
+                                   CharacterSpacing="1.5"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+
+							<Button Grid.Column="1"
+                                    Text="📋"
+                                    FontSize="20"
+                                    BackgroundColor="Transparent"
+                                    TextColor="#38BDF8"
+                                    Padding="8,4"
+                                    Clicked="Kopyala_Clicked"/>
+						</Grid>
+					</Border>
+
+					<!-- En altta rastgele renk üreten buton -->
+					<Button Text="Rastgele Renk"
+                            BackgroundColor="#38BDF8"
+                            TextColor="#0F172A"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            CornerRadius="12"
+                            HeightRequest="48"
+                            Clicked="Rastgele_Clicked"/>
+
+				</VerticalStackLayout>
+			</Border>
+
+		</VerticalStackLayout>
+	</ScrollView>
+</ContentPage>
